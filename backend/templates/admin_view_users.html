@@ -1,0 +1,65 @@
+{% include 'adminheader.html' %}
+
+
+   <!-- banner -->
+	      <section class="banner_main" style="height: 200px">
+	         <div class="container-fluid">
+	            <div class="row d_flex">
+	               <div class="col-md-7">
+	                  <div class="text-bg">
+	                     <div class="padding_lert">
+
+
+
+	                     </div>
+	                  </div>
+	               </div>
+	               <div class="col-md-5 bah">
+	                  <div class="bann_img">
+	                    
+	                  </div>
+	               </div>
+	            </div>
+	         </div>
+	      </section>
+	      <!-- end banner -->
+
+	      <center>
+<h1>User Details</h1>
+<br>
+
+<br>
+<table class="table" style="width: 1000px">
+	<tr>
+		<th>Name</th>
+		<th>Place</th>
+		<th>Phone</th>
+		<th>Email</th>
+
+	</tr>
+	{% for row in data['res'] %}
+		<tr>
+			<td>{{ row['fname'] }}{{ row['lname'] }}</td> 	
+			<td>{{ row['place'] }}</td>
+			<td>{{ row['phone'] }}</td>
+			<td>{{ row['email'] }}</td>
+			{% if row['usertype']=="pending" %}
+				<td><a class="btn btn-success" href="?action=accept&lid={{ row['login_id'] }}">Accept</a></td>
+				<td><a class="btn btn-success" href="?action=remove&lid={{ row['login_id'] }}">Remove</a></td>
+			{% elif row['usertype']=="user" %}
+				<td><a class="btn btn-success" href="?action=remove&lid={{ row['login_id'] }}">Remove</a></td>
+			{% elif row['usertype']=="Reject" %}
+				<td><a class="btn btn-success" href="?action=accept&lid={{ row['login_id'] }}">Accept</a></td>
+			{% endif %}
+            
+		</tr>
+	{% endfor %}
+	
+
+
+
+</table>
+
+</center>
+
+{% include 'footer.html' %}

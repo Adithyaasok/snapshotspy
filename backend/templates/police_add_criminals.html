@@ -1,0 +1,87 @@
+{% include 'policeheader.html' %}
+
+
+ <!-- Hero Section -->
+ <section id="hero" class="hero section dark-background">
+	<div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+		<div class="carousel-item active">
+			<img src="/static/assets/assets/img/template/Groovin/hero-carousel/v1.jpg" alt="Hero Image">
+			<div class="carousel-container text-center">
+						<center>
+
+		  {% if data['out'] %}
+		<div align="center" style="margin-top: 50px">
+			<h3>Upload Criminal Images</h3>
+		  <form method="post" enctype="multipart/form-data" style="max-width: 600px; margin: auto;">
+		  <div class="form-group">
+			<label for="firstname">Name</label>
+			<input type="text" id="name" name="name" class="form-control" placeholder="Enter name" />
+			
+		  </div>
+
+		  <div class="form-group">
+			<label for="img1">Image 1</label>
+			<input type="file" id="img1" name="img1" class="form-control" />
+		  </div>
+	
+		  <div class="form-group">
+			<label for="img2">Image 2</label>
+			<input type="file" id="img2" name="img2" class="form-control" />
+		  </div>
+	
+		  <div class="form-group">
+			<label for="img3">Image 3</label>
+			<input type="file" id="img3" name="img3" class="form-control" />
+		  </div>
+
+		  <input type="submit" value="Submit" name="submit" class="btn btn-primary" />
+
+		  </form>
+		  </div>
+		  {% else %}
+	      <center>
+<h1>User Details</h1>
+<br>
+
+<br>
+<table class="table" style="width: 1000px">
+	<tr>
+		<th>Name</th>
+		<th>Place</th>
+		<th>Phone</th>
+		<th>Email</th>
+
+	</tr>
+	{% for row in data['res'] %}
+		<tr>
+			<td>{{ row['fname'] }}{{ row['lname'] }}</td> 	
+			<td>{{ row['place'] }}</td>
+			<td>{{ row['phone'] }}</td>
+			<td>{{ row['email'] }}</td>
+            <td><a class="btn btn-success" href="?action=addface&lid={{ row['login_id'] }}">Add Face</a></td>
+		</tr>
+	{% endfor %}
+	
+
+
+
+</table>
+{% endif %}
+</div>
+</div>
+</div><!-- End Carousel Item -->
+</div>
+</section><!-- /Hero Section -->
+
+</center>
+
+{% include 'footer.html' %}
+<style>
+	.form-group {
+		margin-bottom: 15px;
+	}
+	.btn-primary {
+		background-color: #007bff;
+		border-color: #007bff;
+	}
+</style>

@@ -1,0 +1,8 @@
+flask
+mysql-connector-python
+opencv-python
+numpy
+ultralytics
+face-recognition
+plyer
+scikit-learn

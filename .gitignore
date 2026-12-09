@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+.venv/
+
+# Model weights, face encodings & large media binaries
+*.weights
+*.pt
+*.pickles
+*.mp4
+*.avi
+*.wav
+backend/incidents/
+backend/output/
+backend/results/
+backend/runs/
+backend/static/trainimages/
+backend/static/video/
+
+# Android / Gradle
+android/.gradle/
+android/.idea/
+android/build/
+android/app/build/
+android/local.properties
+*.iml
+
+# OS & IDEs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

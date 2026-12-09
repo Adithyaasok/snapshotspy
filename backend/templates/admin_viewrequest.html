@@ -1,0 +1,67 @@
+{% include 'adminheader.html' %}
+
+
+   <!-- banner -->
+	      <section class="banner_main" style="height: 200px">
+	         <div class="container-fluid">
+	            <div class="row d_flex">
+	               <div class="col-md-7">
+	                  <div class="text-bg">
+	                     <div class="padding_lert">
+
+
+
+	                     </div>
+	                  </div>
+	               </div>
+	               <div class="col-md-5 bah">
+	                  <div class="bann_img">
+	                    
+	                  </div>
+	               </div>
+	            </div>
+	         </div>
+	      </section>
+	      <!-- end banner -->
+
+	      <center>
+<h1>View Request</h1>
+<br>
+
+<br>
+<table class="table" style="width: 500px">
+	<tr>
+		<th>Request</th>
+		
+		<th>out</th>
+		<th>status</th>
+
+	</tr>
+	{% for row in data['requestss'] %}
+		<tr>
+			<td>{{ row['request'] }}</td> 	
+			<!-- {% if row['type']=="Audio" %}
+			<td><audio controls>
+				  <source src="/{{row['video_audio']}}" type="audio/ogg">
+				  <source src="/{{ row['video_audio'] }}" type="audio/mpeg">
+				  Your browser does not support the audio tag.
+				</audio></td>
+			{% elif row['type']=="Video" or row['type']=="knownperson" or row['type']=="Unknown Person" %}
+			<td><img src="/{{row['video_audio']}}"></td>
+			{% endif %} -->
+			<td>{{ row['out']}}</td>
+			<td>{{ row['status']}}</td>
+			<td><a class="btn btn-success" href="admin_viewlocation?lid={{row['request_id']}}">View Location</a></td>
+
+		
+		</tr>
+	{% endfor %}
+	
+
+
+
+</table>
+
+</center>
+
+{% include 'footer.html' %}

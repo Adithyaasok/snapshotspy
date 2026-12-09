@@ -1,0 +1,55 @@
+{% include 'userheader.html'%}
+
+<br><br>
+ <!-- Hero Section -->
+ <section id="hero" class="hero section dark-background">
+	<div id="hero-carousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="5000">
+		<div class="carousel-item active">
+			<img src="/static/assets/assets/img/template/Groovin/hero-carousel/v1.jpg" alt="Hero Image">
+			<div class="carousel-container text-center">
+	                <center>
+				<h1 style="color: rgb(243, 239, 239);">File Upload</h1>
+				<form method="post" enctype="multipart/form-data">
+					<table class="table" style="width: 500px;color: rgb(239, 230, 230);">
+						<tr>
+							<td>File</td>
+							<td><input type="file" class="form-control" required  name="images"></td>
+						</tr>
+					
+						<tr>
+							<td colspan="2" align="center"><input type="submit" class="btn btn-success" name="submit" value="Add"></td>
+						</tr>
+					</table>
+				</form>
+</center>
+	                  </div>
+	               </div>
+	              
+	            </div>
+	         </div>
+	      </section>
+
+
+<center>
+<h1>View File Upload</h1>
+<table  class="table" style="width: 500px">
+	<tr>
+		<th>Slno</th>
+		<th>Image</th>
+		
+
+	</tr>
+	{% for row in data['img'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+			<td><img src="/{{row['images']}}" width="100" height="100"></td>
+			
+		</tr>
+
+	{% endfor %}
+</table>
+</center>
+	
+
+
+{% include 'footer.html' %}

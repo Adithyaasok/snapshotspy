@@ -1,0 +1,97 @@
+-- SnapshotSpy MySQL Schema
+CREATE DATABASE IF NOT EXISTS `videoeliha` DEFAULT CHARACTER SET utf8mb4;
+USE `videoeliha`;
+
+CREATE TABLE IF NOT EXISTS `login` (
+  `login_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(100) DEFAULT NULL,
+  `password` VARCHAR(100) DEFAULT NULL,
+  `usertype` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`login_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `user` (
+  `user_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `login_id` INT(11) DEFAULT NULL,
+  `fname` VARCHAR(100) DEFAULT NULL,
+  `lname` VARCHAR(100) DEFAULT NULL,
+  `place` VARCHAR(100) DEFAULT NULL,
+  `phone` VARCHAR(100) DEFAULT NULL,
+  `email` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `police` (
+  `police_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `login_id` INT(11) DEFAULT NULL,
+  `fname` VARCHAR(100) DEFAULT NULL,
+  `lname` VARCHAR(100) DEFAULT NULL,
+  `place` VARCHAR(100) DEFAULT NULL,
+  `phone` VARCHAR(100) DEFAULT NULL,
+  `email` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`police_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `facescheck` (
+  `facescheck_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_id` INT(11) DEFAULT NULL,
+  `name` VARCHAR(100) DEFAULT NULL,
+  `type` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`facescheck_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `request` (
+  `request_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_id` INT(11) DEFAULT NULL,
+  `request` VARCHAR(1000) DEFAULT NULL,
+  `video_audio` VARCHAR(1000) DEFAULT NULL,
+  `out` VARCHAR(1000) DEFAULT NULL,
+  `status` VARCHAR(1000) DEFAULT NULL,
+  `type` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`request_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `emergency` (
+  `emergency_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_id` INT(11) DEFAULT NULL,
+  `emergency` VARCHAR(100) DEFAULT NULL,
+  `latitude` VARCHAR(100) DEFAULT NULL,
+  `longitude` VARCHAR(100) DEFAULT NULL,
+  `status` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`emergency_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `complaint` (
+  `complaint_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_id` INT(11) DEFAULT NULL,
+  `complaint` VARCHAR(100) DEFAULT NULL,
+  `reply` VARCHAR(100) DEFAULT NULL,
+  `date` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`complaint_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `location` (
+  `location_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `user_id` INT(11) DEFAULT NULL,
+  `latitude` VARCHAR(1000) DEFAULT NULL,
+  `longitude` VARCHAR(1000) DEFAULT NULL,
+  PRIMARY KEY (`location_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `detectedissues` (
+  `detectedissue_id` INT(11) NOT NULL AUTO_INCREMENT,
+  `login_id` INT(11) DEFAULT NULL,
+  `count` INT(11) DEFAULT NULL,
+  PRIMARY KEY (`detectedissue_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `images` (
+  `img_id` INT(10) NOT NULL AUTO_INCREMENT,
+  `images` VARCHAR(1000) DEFAULT NULL,
+  PRIMARY KEY (`img_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Default admin account for local testing
+INSERT INTO `login` (`username`, `password`, `usertype`)
+SELECT 'admin', 'admin', 'admin'
+WHERE NOT EXISTS (SELECT 1 FROM `login` WHERE `username` = 'admin');

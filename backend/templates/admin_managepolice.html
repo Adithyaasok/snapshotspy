@@ -1,0 +1,138 @@
+{% include 'adminheader.html' %}
+
+<br>
+<br>
+  <!-- Hero Section -->
+  <section id="hero" class="hero section dark-background">
+	<div id="hero-carousel" class="carousel slide carousel" data-bs-ride="carousel" data-bs-interval="5000">
+		<div class="carousel-item active">
+			<img src="/static/assets/assets/img/template/Groovin/hero-carousel/v1.jpg" alt="Hero Image">
+			<div class="carousel-container text-center">
+						<center>
+							<h1 style="color: white">Manage Police</h1>
+<form method="post">
+
+	{% for row in data['policeupdate']%}
+<table class="table" style="width: 500px;color: white">
+	
+	<tr>
+		<td>First Name</td>
+		<td><input type="text" required="" class="form-control" value="{{data['policeupdate'][0]['fname']}}" name="fname"></td>
+	</tr>
+	<tr>
+		<td>Last Name</td>
+		<td><input type="text" required="" class="form-control" value="{{data['policeupdate'][0]['lname']}}"  name="lname"></td>
+	</tr>
+	<tr>
+		<td>Mobile Number</td>
+		<td><input type="text" required="" class="form-control" value="{{data['policeupdate'][0]['phone']}}" name="phone"></td>
+	</tr>
+
+	<tr>
+		<td>Email</td>
+		<td><input type="email" required="" class="form-control" value="{{data['policeupdate'][0]['email']}}" name="email"></td>
+	</tr>
+	<tr>
+		<td>Place</td>
+		<td><input type="text"  required="" class="form-control"value="{{data['policeupdate'][0]['place']}}" name="place"></td>
+	</tr>
+
+	
+	<tr>
+		<td colspan="2" align="center"><input type="submit" class="btn btn-success" name="update" value="add"></td>
+	</tr>
+</table>
+{% else %}
+<table class="table" style="width: 500px">
+	
+	<tr>
+		<td>First Name</td>
+		<td><input type="text" required="" class="form-control" name="fname"></td>
+	</tr>
+	<tr>
+		<td>Last Name</td>
+		<td><input type="text"required="" class="form-control" name="lname"></td>
+	</tr>
+	<tr>
+		<td>Mobile Number</td>
+		<td><input type="text" required="" class="form-control" name="phone"></td>
+	</tr>
+
+	<tr>
+		<td>Email</td>
+		<td><input type="email" required="" class="form-control"  name="email"></td>
+	</tr>
+	<tr>
+		<td>Place</td>
+		<td><input type="text" required="" class="form-control" name="place"></td>
+	</tr>
+
+	<tr>
+							<td>Username</td>
+							<td><input type="text" class="form-control" required  name="username"></td>
+						</tr>
+						<tr>
+							<td>Password</td>
+							<td><input type="password" class="form-control" required  name="password"></td>
+						</tr>
+
+	
+	<tr>
+		<td colspan="2" align="center"><input type="submit" class="btn btn-success" name="submit" value="ADD"></td>
+	</tr>
+</table>
+</form>
+	                     </div>
+	                  </div>
+	               </div>
+	               <div class="col-md-5 bah">
+	                  <div class="bann_img">
+	                     <figure><img src="/static/images/bann_img.png" alt="#"/></figure>
+	                  </div>
+	               </div>
+	            </div>
+	         </div>
+	      </section>
+	      <!-- end banner -->
+
+
+
+{% endfor %}
+</div>
+</div>
+</div><!-- End Carousel Item -->
+</div>
+</section><!-- /Hero Section -->
+<br>
+<center>
+<h1>View Police</h1>
+
+<br>
+<table  class="table" style="width: 500px">
+	<tr>
+		<th>First Name</th>
+		<th>Last Name</th>
+		<th>Mobile Number</th>
+        <th>Place</th>
+        <th>Email</th>
+
+
+	</tr>
+	{% for row in data['police'] %}
+		<tr>
+			<td>{{ row['fname'] }}</td>
+			<td>{{ row['lname'] }}</td>
+			<td>{{ row['phone'] }}</td>
+			<td>{{ row['place'] }}</td>
+			<td>{{row['email']}}</td>
+			<td><a class="btn btn-success" href="?action=update&pid={{row['police_id']}}">Update</a></td>
+			<td><a  class="btn btn-danger"  href="?action=delete&pid={{row['police_id']}}">Delete</a></td>
+		</tr>
+
+	{% endfor %}
+</table>
+
+</center>
+
+
+{% include 'footer.html' %}
